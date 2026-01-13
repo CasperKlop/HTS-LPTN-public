@@ -1,0 +1,44 @@
+component heat_flow_disturbance
+% Heat flow disturbance
+% This block represents an ideal energy source in a thermal network that
+% acts as a temperature-dependent disturbance triggered by signal S. A
+% positive heat flow rate flows from port A to port B.
+
+% Copyright 2005-2016 The MathWorks, Inc.
+
+inputs
+    S = {0, '1'}; % S:bottom
+end
+
+nodes
+    A = thermal.thermal; % A:bottom
+    B = thermal.thermal; % B:top
+end
+
+parameters
+    heat_flow_LUT = {[0, 10, 20], 'W'};     % Heat flow rate vector
+    temp_LUT = {[250, 300, 350], 'K'};      % Temperature vector
+end
+
+variables (Access=private, Conversion=relative)
+    T = {0, 'K'}; % Temperature difference
+end
+
+variables (Access=private)
+    Q = {0, 'W'}; % Heat flow rate
+end
+
+branches
+    Q : A.Q -> B.Q;
+end
+
+intermediates(ExternalAccess = observe)
+    Q_ = tablelookup(temp_LUT,heat_flow_LUT,B.T,interpolation = linear,extrapolation = linear); % Heat flow
+end
+
+equations
+    T == A.T - B.T;
+    Q == S * Q_;
+end
+
+end

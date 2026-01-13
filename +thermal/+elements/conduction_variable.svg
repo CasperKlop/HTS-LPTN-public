@@ -1,0 +1,16 @@
+<?xml-stylesheet href="defaultstyles.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:d="http://www.mathworks.com/blockgraphics" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="svg_5" width="5694" height="3804" viewBox="-12 -12 5694 3804" d:options="Foreground:PortStyled;StrokeScaling:PortStyled;StrokeScalingOnResize:NonScaling;LineExtension:On;Rotate:On;Resize:FitToBlock;Frame:Off;Clipping:None;PreAdjustSize:CropToContent;PreAdjustStrokeWidth:Normalized;Geometric:Off;Port:Auto Majority">
+	<g id="layer_5" title="layer_0">
+		<g id="group_12" style="stroke-width:.025in; fill:none">
+			<path id="path_7" style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; " d:options="Port:R0;" d=" M 4251,1889 L 5669,1889"/>
+			<rect id="rect_8" style="stroke:#ffffff;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; " x="0" y="0" width="5669" height="3779" rx="0" ry="0"/>
+			<rect id="rect_9" style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; " d:options="Port:L0;" x="1417" y="944" width="2834" height="1889" rx="0" ry="0"/>
+			<path id="path_10" style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; fill:#000000; " d:options="Port:R0;" d=" M 1889,1417 L 3779,1417 L 3070,1181 L 3070,1653 L 3779,1417"/>
+			<path id="path_11" style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; fill:#000000; " d:options="Port:R0;" d=" M 1889,2362 L 3779,2362 L 3070,2125 L 3070,2598 L 3779,2362"/>
+		</g>
+		<line id="line_87" class="line icon-editor-primary-stroke" style="stroke-width:6;" d:options="Port:L1;" x1="-30" y1="2853" x2="1670.99" y2="2853"/>
+		<line id="line_88" class="line" style="stroke-width:6;stroke-linecap: square;" d:options="Port:L1;" x1="1674.99" y1="2857" x2="4113.32" y2="562.99"/>
+		<path id="triangle" class="path" style="fill:#000000;" transform="matrix(0.69464,0.71934,-0.71934,0.69464,1639.06181,-2840.84779)" d:options="Port:L1;" d=" M 4179.03,317.77 L 3973.34,702.77 L 4358.34,702.77 L 4179.03,317.77 Z"/>
+		<path id="path_33" class="path" d=" M -11.01,945 L 768.4412741071301,945 L 1395.26,1853.6399999999999"/>
+	</g>
+</svg>

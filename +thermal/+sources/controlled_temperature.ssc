@@ -1,0 +1,37 @@
+component controlled_temperature
+% Controlled Temperature Source
+% This block represents an ideal energy source in a thermal network that
+% can maintain a controlled temperature difference regardless of the heat
+% flow rate. The temperature difference is set by the physical signal port
+% S. A positive temperature difference causes the temperature at port B to
+% be greater than the temperature at port A.
+
+% Copyright 2005-2016 The MathWorks, Inc.
+
+inputs
+    S = {293.15, 'K'}; % S:bottom
+end
+
+nodes
+    A = thermal.thermal; % A:bottom
+    B = thermal.thermal; % B:top
+end
+
+variables (Access=private, Conversion=relative)
+    T = {0, 'K'}; % Temperature difference
+end
+
+variables (Access=private)
+    Q = {0, 'W'}; % Heat flow rate
+end
+
+branches
+    Q : B.Q -> A.Q;
+end
+
+equations
+    T == B.T - A.T;
+    T == S;
+end
+
+end

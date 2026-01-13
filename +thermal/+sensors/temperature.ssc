@@ -1,0 +1,23 @@
+component temperature
+% Temperature Sensor : 0.8
+% This block measures temperature in a thermal network. There is no heat
+% flow through the sensor. The physical signal port T reports the
+% temperature difference across the sensor. The measurement is positive
+% when the temperature at port A is greater than the temperature at port B.
+
+% Copyright 2005-2016 The MathWorks, Inc.
+
+nodes
+    A = thermal.thermal; % A:left
+    B = thermal.thermal; % B:right
+end
+
+outputs
+    T = {0, 'K'}; % T:right
+end
+
+equations
+    T == A.T - B.T;
+end
+
+end

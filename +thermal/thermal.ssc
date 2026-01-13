@@ -1,0 +1,14 @@
+domain thermal
+% Thermal Domain
+
+% Copyright 2005-2016 The MathWorks, Inc.
+
+variables
+    T = {293.15, 'K'}; % Temperature
+end
+
+variables (Balancing=true)
+    Q = {0, 'W'}; % Heat flow rate
+end
+
+end

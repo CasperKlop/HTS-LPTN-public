@@ -1,0 +1,34 @@
+<!-- Creator: fig2dev Version 3.2.6a -->
+<!-- CreationDate: 2018-04-21 15:59:41 -->
+<!-- Magnification: 1.05 -->
+<svg width="2724" height="1824" xmlns="http://www.w3.org/2000/svg">
+ <g>
+  <title>Layer 1</title>
+  <g id="svg_1" fill="none">
+   <!-- Arc -->
+   <path id="svg_2" stroke-width="8px" stroke="#000000" d="m990,585a333,333 0 0 1 0,630"/>
+   <!-- Arc -->
+   <path id="svg_3" stroke-width="8px" stroke="#000000" d="m1710,585a333,333 0 0 0 0,630"/>
+   <!-- Line -->
+   <polyline id="svg_4" stroke-width="8px" stroke="#000000" points=" 990,900 0,900"/>
+   <!-- Line -->
+   <polyline id="svg_5" stroke-width="8px" stroke="#000000" points=" 1710,900 2700,900"/>
+   <!-- Line -->
+   <rect id="svg_6" stroke-width="8px" stroke="#ffffff" height="1800" width="2700" y="0" x="0"/>
+   <!-- Line -->
+   <polyline id="svg_7" stroke-width="8px" stroke="#000000" points=" 1710,765 1710,1035"/>
+   <!-- Line -->
+   <rect id="svg_8" stroke-width="8px" stroke="#000000" height="900" width="1350" y="450" x="675"/>
+   <!-- Line -->
+   <polyline id="svg_9" stroke-width="8px" stroke="#000000" points=" 990,765 990,1035"/>
+   <!-- Line -->
+   <polyline id="svg_10" stroke-width="8px" stroke="#000000" points=" 990,585 810,585"/>
+   <!-- Line -->
+   <polyline id="svg_11" stroke-width="8px" stroke="#000000" points=" 990,1215 810,1215"/>
+   <!-- Line -->
+   <polyline id="svg_12" stroke-width="8px" stroke="#000000" points=" 1710,585 1890,585"/>
+   <!-- Line -->
+   <polyline id="svg_13" stroke-width="8px" stroke="#000000" points=" 1710,1215 1890,1215"/>
+  </g>
+ </g>
+</svg>

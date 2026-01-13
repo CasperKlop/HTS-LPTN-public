@@ -1,0 +1,29 @@
+component temperature
+% Temperature Source
+% This block represents an ideal energy source in a thermal network that
+% can maintain a constant absolute temperature at the port regardless of
+% the heat flow rate.
+
+% Copyright 2016 The MathWorks, Inc.
+
+nodes
+    A = thermal.thermal; % :top
+end
+
+parameters (Conversion=absolute)
+    temperature = {293.15, 'K'}; % Temperature
+end
+
+variables (Access=private)
+    Q = {0, 'W'}; % Heat flow rate
+end
+
+branches
+    Q : A.Q -> *;
+end
+
+equations
+    A.T == temperature;
+end
+
+end

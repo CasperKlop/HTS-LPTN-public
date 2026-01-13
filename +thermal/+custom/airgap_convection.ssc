@@ -1,0 +1,122 @@
+component airgap_convection 
+% Convective Heat Transfer in air gap
+% This block models heat transfer in a thermal network by convection due to
+% fluid motion in a rotating drum, with or without axial flow. 
+
+% The air gap convection without axial flow is based on Taylor - Couette 
+% flow, and the heat transfer coefficient is based on Pyrrhonen's 
+% description. This might not be applicable to high-speed machines.
+%
+% The convective heat transfer coefficient with axial flow is based on 
+% the equations provided in Nerg (2008).
+%
+% The rate of heat transfer is proportional to the temperature difference, 
+% heat transfer coefficient, and surface area in contact with the fluid.
+
+% Copyright 2005-2016 The MathWorks, Inc.
+
+nodes
+    A = thermal.thermal; % A:left
+    B = thermal.thermal; % B:right
+    X = thermal.thermal; % Ax:bottom
+end
+
+parameters
+    area          = {1e-4, 'm^2'      }; % Area
+    g             = {0.001, 'm'       }; % Air gap
+    R_m           = {0.3 'm'          }; % Air gap radius
+    omega         = {100, 'rad/s'     }; % Angular velocity
+    v_axial       = {0 'm/s'          }; % Axial air speed
+    pressure      = {101325, 'Pa'     }; % Pressure
+end
+
+annotations 
+    X : Side=bottom;
+end
+
+variables (Conversion=relative)
+    T = {0, 'K'}; % Temperature difference A-B
+end
+
+intermediates(Access=private, ExternalAccess=None)
+    Tavg = (A.T + B.T)/2;                               % Average temperature
+    rho = pressure / ({287.05, 'J/kg/K'} * (Tavg));     % Air density (Ideal gas law)
+    mu = ({1.458e-6, 'kg/m/s/K^0.5'} * ...
+        sqrt(Tavg))/(1 + {110.4, 'K'}/Tavg);            % Air viscosity (Sutherland)
+    lambda = {(2.64638e-3 * value(Tavg, 'K')^1.5)/(value(Tavg, 'K') + ...
+        245.4 * 10^(-12/value(Tavg, 'K'))), 'W/m/K'};   % Air conductivity (NASA)
+    nu = mu / rho;
+end
+
+if value(v_axial, 'm/s') == 0
+    variables
+        Q = {0, 'W'}; % Heat flow rate
+    end
+    
+    branches
+        Q : A.Q -> B.Q;
+    end
+
+    intermediates
+        D_h = 2*g;      % Hydraulic diameter
+
+        % (Modified) Taylor number calculation
+        Ta = rho^2 * omega^2 * R_m * g^3 / mu^2;            
+    
+        Fg = pi^4 * ((2*R_m - 2.304*g)/(2*R_m - g))/ ...
+        (1697 * (0.0056 + 0.0571 * ((2*R_m - 2.304*g)/(2*R_m - g))^2 )*(1- g/2/R_m)^2 );
+        Tam = Ta/Fg;
+
+        % Nusselt number and heat transfer coefficient
+        Nu = if Tam < 1700
+            2
+        elseif (1700 < Tam) && (Tam < 1e4)
+            0.128 * Tam^0.367;
+        else
+            0.409*Tam^0.241;
+        end
+    
+        heat_tr_coeff = Nu * lambda / D_h;
+    end
+
+    equations
+        Q == area * heat_tr_coeff * T;
+    end
+
+else % v_axial != 0
+    variables
+        Q1 = {0, 'W'}; % Heat flow rate 1
+        Q2 = {0, 'W'}; % Heat flow rate 2
+        T1 = {0, 'K'}; % Temperature difference A-X
+        T2 = {0, 'K'}; % Temperature difference B-X
+    end
+    
+    branches
+        Q1 : A.Q -> X.Q;
+        Q2 : B.Q -> X.Q;
+    end
+
+    intermediates
+        D_h = g * sqrt(8/3);      % Hydraulic diameter
+        v_e = sqrt(v_axial.^2 + 0.25*(omega * R_m)^2);
+        Re_N = v_e * D_h / nu;
+        Nu = 0.0214 * (Re_N.^0.8 - 100) * 0.7^0.4 * 1.1; % Simplified to remove length dependency
+
+        heat_tr_coeff = Nu * lambda / D_h;
+    end
+
+    equations 
+        T1 == A.T - X.T;
+        T2 == B.T - X.T;
+
+        Q1 == area * heat_tr_coeff * T1;
+        Q2 == area * heat_tr_coeff * T2;
+    end
+end
+
+equations
+    assert(area > 0)
+    T == A.T - B.T;
+end
+
+end

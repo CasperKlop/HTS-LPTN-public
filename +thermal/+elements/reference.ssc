@@ -1,0 +1,16 @@
+component reference
+% Thermal Reference : 0.5
+% This block represents a reference point in a thermal network where the
+% temperature is equal to absolute zero.
+
+% Copyright 2005-2019 The MathWorks, Inc.
+
+nodes
+    H = thermal.thermal; % :top
+end
+
+connections
+    connect(H, *);
+end
+
+end

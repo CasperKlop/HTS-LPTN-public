@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Creator: fig2dev Version 3.2 Patchlevel 5e -->
+
+<!-- CreationDate: Fri Nov 18 14:19:14 2016 -->
+
+<!-- Magnification: 1.050 -->
+
+<svg
+   width="4.7in"
+   height="3.2in"
+   viewBox="-12 -12 5694 3804"
+   version="1.1"
+   id="svg862"
+   sodipodi:docname="MLI.svg"
+   inkscape:version="1.1.2 (b8e25be833, 2022-02-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs866" />
+  <sodipodi:namedview
+     id="namedview864"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="in"
+     showgrid="false"
+     inkscape:zoom="2.3828125"
+     inkscape:cx="214.6623"
+     inkscape:cy="153.6"
+     inkscape:window-width="1920"
+     inkscape:window-height="986"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g860" />
+  <g
+     style="stroke-width:.025in; fill:none"
+     id="g860">
+    <!-- Line -->
+    <polyline
+       points="0,1889 1417,1889 "
+       style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; "
+       id="polyline846" />
+    <!-- Line -->
+    <polyline
+       points="4251,1889 5669,1889 "
+       style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; "
+       id="polyline848" />
+    <!-- Line: box -->
+    <rect
+       x="0"
+       y="0"
+       width="5669"
+       height="3779"
+       rx="0"
+       style="stroke:#ffffff;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; "
+       id="rect850" />
+    <!-- Line -->
+    <polyline
+       points="1653,1417 4015,1417 3307,1181 3307,1653 4015,1417 "
+       style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; fill:#000000; "
+       id="polyline852" />
+    <!-- Line -->
+    <polyline
+       points="1653,2362 4015,2362 3307,2125 3307,2598 4015,2362 "
+       style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; fill:#000000; "
+       id="polyline854" />
+    <!-- Line: box -->
+    <rect
+       x="1417"
+       y="708"
+       height="2362"
+       rx="0"
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:miter"
+       id="rect856"
+       width="236.24043" />
+    <!-- Line: box -->
+    <rect
+       x="4015"
+       y="708"
+       width="236"
+       height="2362"
+       rx="0"
+       style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; "
+       id="rect858" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:12.6197px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 2031.8315,707.99997 V 3069.9999"
+       id="path1003" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:12.6197px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 2376.77,707.99997 V 3069.9999"
+       id="path1085" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:12.6197px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 2721.7085,707.99997 V 3069.9999"
+       id="path1087" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:12.6197px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 3066.6469,707.99997 V 3069.9999"
+       id="path1089" />
+  </g>
+</svg>

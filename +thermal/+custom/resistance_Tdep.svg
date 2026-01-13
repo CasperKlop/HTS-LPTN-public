@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Creator: fig2dev Version 3.2 Patchlevel 5e -->
+
+<!-- CreationDate: Fri Nov 18 15:04:55 2016 -->
+
+<!-- Magnification: 1.050 -->
+
+<svg
+   width="5694"
+   height="3804"
+   version="1.1"
+   id="svg11"
+   sodipodi:docname="resistance_Tdep.svg"
+   inkscape:version="1.1.2 (b8e25be833, 2022-02-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:d="http://www.mathworks.com/blockgraphics">
+  <defs
+     id="defs15">
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath1361">
+      <rect
+         style="fill:#000000;stroke:none;stroke-width:11.8;stroke-miterlimit:4;stroke-dasharray:none"
+         id="rect1363"
+         width="4281.064"
+         height="1886.5146"
+         x="1417"
+         y="944" />
+    </clipPath>
+  </defs>
+  <sodipodi:namedview
+     id="namedview13"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     showgrid="false"
+     inkscape:zoom="0.094505783"
+     inkscape:cx="920.57858"
+     inkscape:cy="2021.0403"
+     inkscape:window-width="1920"
+     inkscape:window-height="986"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g9" />
+  <g
+     id="g9">
+    <title
+       id="title2">Layer 1</title>
+    <!-- Line: box -->
+    <rect
+       fill-opacity="0"
+       fill="#000000"
+       id="svg_2"
+       stroke="#ffffff"
+       stroke-width="8"
+       height="3779"
+       width="5669"
+       y="0"
+       x="0" />
+    <!-- Line: box -->
+    <rect
+       d:options="Port:L0"
+       fill-opacity="0"
+       fill="#000000"
+       id="svg_3"
+       stroke="#000000"
+       stroke-width="8"
+       height="1889"
+       width="2834"
+       y="944"
+       x="1417" />
+    <!-- Line -->
+    <polyline
+       fill-opacity="0"
+       d:options="Port:L0"
+       id="svg_4"
+       stroke="#000000"
+       stroke-width="8"
+       points="0,944 944,944 1653,2362 2125,1417 2598,2362 3070,1417 3543,2362 4015,1417 4251,1889 5669,1889 "
+       clip-path="url(#clipPath1361)" />
+    <!-- Line -->
+    <!-- Line -->
+    <polyline
+       d:options="Port:L1"
+       id="svg_6"
+       stroke="#000000"
+       stroke-width="8"
+       fill="#000000"
+       points="4157,94 3637,330 3921,614 4157,94 "
+       transform="translate(122,224)" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:11.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 1539,3057 3901,696"
+       id="path974" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:8.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 1415.3213,1894.6453 H 45.034771"
+       id="path1398" />
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+component perfect_insulator
+% Perfect Insulator : 0.5
+% This block represents a terminus in a thermal network with no heat flow
+% and no energy storage. Use this block as an insulation for thermal
+% conserving ports to prevent heat exchange with the environment and to
+% model an adiabatic process. This block can also be used to set an initial
+% value and priority for the temperature at the connected port.
+
+% Copyright 2008-2021 The MathWorks, Inc.
+
+nodes
+    A = thermal.thermal; % :top
+end
+
+variables
+    T = {293.15, 'K'}; % Temperature
+end
+
+equations
+    T == A.T;
+end
+
+end

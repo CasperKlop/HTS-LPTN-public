@@ -1,0 +1,82 @@
+component flow_boiling
+% Flow boiling
+% This block describes a heat sink based on two-phase flow boiling.
+% The heat transfer considers both convective heat transfer and nucleate
+% boiling, and is dependent on the wall temperature. Heat flows from the
+% wall (port A) to a sink (port B).
+
+nodes
+    A = thermal.thermal; % A:bottom
+    B = thermal.thermal; % B:top
+end
+
+parameters
+    T_LH2 = {25, 'K'};                      % LH2 temperature
+    U = {6, 'm/s'};                         % Flow speed
+    D = {0.004 'm'};                        % Hydraulic diameter
+    p = {0.013, 'm'};                       % Perimeter
+    L = {0.25 'm'};                         % Channel length
+    L_sec = {0.25 'm'};                     % Section length
+    k = {0.1, 'W/m/K'};                     % Heat conductivity
+    rho_v = {8.8, 'kg/m^3'};                % Vapour density 
+    rho_l = {65.56, 'kg/m^3'};              % Liquid density
+    mu = {9.8E-6, 'Pa*s'};                  % Viscosity 
+    sigma = {1.13E-3, 'N/m'};               % Surface tension
+    cp = {12700, 'J/kg/K'};                 % Specific heat
+    hfg = {327000, 'J/kg'};                 % Latent heat of vaporization
+    Tc = {29.154, 'K'};                     % Critical temperature
+    f_corr = {1, '1'};                      % Correction factor h
+end
+
+parameters (Access=private)
+    g = {9.81, 'm/s^2'};                 % Gravity
+end
+
+variables (Access=private, Conversion=relative)
+    T = {0, 'K'}; % Wall temperature
+end
+
+variables (Access=private)
+    Q = {0, 'W'}; % Heat flow rate
+end
+
+intermediates
+    Re = rho_l * U * D / mu;             % Reynolds number
+    Pr = mu * cp/k;                      % Prandtl number
+    Nu = 0.023 * Re^0.8 * Pr^0.4;        % Nusselt number
+    G = rho_l * U;                       % Mass flux [kg /(s m^2)]
+    We = G^2 * D / (rho_l*sigma);        % Weber number 
+    We_b = (0.078 * (L/D)^-0.3 - 0.0053)^(-1/0.45);     % Critical We
+
+    As = p * L_sec;                      % Surface area
+    dT = A.T - T_LH2;                    % Temperature difference
+end
+
+branches
+    Q : A.Q -> B.Q;
+end
+
+equations
+    assert(L_sec <= L)
+    T == A.T - B.T;
+    let
+        Fb = if We<We_b, 0.025 * (L/D)^-0.3 else 0.32 * We^-0.45 + 0.0017 end;
+    in
+        let
+            q_conv = dT * k * Nu / D;                 % Convective heat transfer
+            q_sat = Fb * G * hfg * (rho_v/rho_l)^0.43 * (L/D)^-0.35;
+        in
+            Q == f_corr * As * ((1-sigmoid(A.T, Tc)) * q_conv + sigmoid(A.T, Tc) * q_sat);
+        end
+        
+    end
+end
+
+end
+
+
+function out = sigmoid(Twall, Tc)
+    definitions
+        out = 1/(1 + exp(-(value(Twall, 'K') - (value(Tc, 'K') + 1))/0.5));
+    end
+end

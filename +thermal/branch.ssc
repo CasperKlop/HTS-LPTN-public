@@ -1,0 +1,30 @@
+component (Hidden=true) branch
+% Thermal Branch
+% This base component defines a branch with two ports in a thermal network.
+% It also defines the temperature change and the heat flow rate through
+% the branch.
+
+% Copyright 2005-2016 The MathWorks, Inc.
+
+nodes
+    A = thermal.thermal; % A:left
+    B = thermal.thermal; % B:right
+end
+
+variables (Conversion=relative)
+    T = {0, 'K'}; % Temperature difference
+end
+
+variables
+    Q = {0, 'W'}; % Heat flow rate
+end
+
+branches
+    Q : A.Q -> B.Q;
+end
+
+equations
+    T == A.T - B.T;
+end
+
+end

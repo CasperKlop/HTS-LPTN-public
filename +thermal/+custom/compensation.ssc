@@ -1,0 +1,22 @@
+component compensation < thermal.branch
+% Thermal Compensation Component
+% This block represents a generic negative resistance in a thermal network. 
+% The heat flow rate is proportional to the temperature difference and 
+% inversely proportional to the resistance.
+
+% Copyright 2016 The MathWorks, Inc.
+
+parameters
+    resistance = {-1, 'K/W'}; % Thermal resistance
+end
+
+equations
+    assert(resistance <= 0)
+    if isfinite(resistance)
+        T == resistance * Q;
+    else
+        Q == 0;
+    end
+end
+
+end

@@ -1,0 +1,22 @@
+component resistance_Tdep < thermal.branch
+% Temperature Dependent Resistance
+% This block models heat transfer through a customized thermal resistance
+% which is linearly dependent on its temperature (the average temperature
+% of its two nodes). 
+
+parameters
+    bias       = {10, 'K/W'};               % Bias  
+    slope      = {1, '1/W'};                % Slope
+end
+
+variables (Conversion=relative)
+    Tav = {0, 'K'}; % Average temperature
+end
+
+equations
+    Tav == (A.T + B.T)/2;
+    Q == T / (bias + slope * Tav);
+end
+
+end
+

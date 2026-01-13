@@ -1,0 +1,37 @@
+component configurable_connector
+% Configurable connector
+% This block represents either a perfect conductor or a perfect insulator,
+% depending on whether it is turned on or off.
+
+nodes
+    A = thermal.thermal;   % A:left
+    B = thermal.thermal;   % B:right
+end
+
+parameters
+    connected = {1, '1'}; % Connected boolean
+end
+
+if connected == 1
+    variables (Access=private)
+        Q = {0, 'W'}; % Heat flow rate
+    end
+
+    branches
+        Q : A.Q -> B.Q;
+    end
+
+    equations
+        A.T == B.T;
+    end
+else % Perfect insulator
+    variables 
+        T = {0, 'K'}; 
+    end
+
+    equations
+        T == B.T;
+    end
+end
+
+end

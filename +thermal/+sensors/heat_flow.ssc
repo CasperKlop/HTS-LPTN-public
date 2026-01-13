@@ -1,0 +1,32 @@
+component heat_flow
+% Heat Flow Rate Sensor : 0.8
+% This block measures heat flow rate in a thermal network. There is no
+% change in temperature across the sensor. The physical signal port H
+% reports the heat flow rate through the sensor. The positive flow
+% direction is from port A to port B.
+
+% Copyright 2005-2016 The MathWorks, Inc.
+
+outputs
+    H = {0, 'W'}; % H:right
+end
+
+nodes
+    A = thermal.thermal; % A:left
+    B = thermal.thermal; % B:right
+end
+
+variables (Access=private)
+    Q = {0, 'W'}; % Heat flow rate
+end
+
+branches
+    Q : A.Q -> B.Q;
+end
+
+equations
+    A.T == B.T;
+    H == Q;
+end
+
+end

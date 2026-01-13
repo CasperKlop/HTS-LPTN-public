@@ -1,0 +1,22 @@
+component resistance < thermal.branch
+% Thermal Resistance
+% This block represents a generic resistance in a thermal network. The heat
+% flow rate is proportional to the temperature difference and inversely
+% proportional to the resistance.
+
+% Copyright 2016 The MathWorks, Inc.
+
+parameters
+    resistance = {1, 'K/W'}; % Thermal resistance
+end
+
+equations
+    assert(resistance >= 0)
+    if isfinite(resistance)
+        T == resistance * Q;
+    else
+        Q == 0;
+    end
+end
+
+end

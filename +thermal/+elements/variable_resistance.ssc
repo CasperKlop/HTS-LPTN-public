@@ -1,0 +1,28 @@
+component variable_resistance < thermal.branch
+% Variable Thermal Resistance
+% This block represents a variable generic resistance in a thermal network.
+% The heat flow rate is proportional to the temperature difference and
+% inversely proportional to the resistance. The resistance is set by the
+% physical signal port R. The resistance remains at the Minimum thermal
+% resistance even if the physical signal falls below this value.
+
+% Copyright 2016 The MathWorks, Inc.
+
+inputs
+    R = {1, 'K/W'}; % R:left
+end
+
+parameters
+    R_min = {0, 'K/W'}; % Minimum thermal resistance
+end
+
+equations
+    assert(R_min >= 0)
+    let
+        resistance = if R >= R_min, R else R_min end;
+    in
+        T == resistance * Q;
+    end
+end
+
+end

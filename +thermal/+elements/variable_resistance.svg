@@ -1,0 +1,19 @@
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: fig2dev Version 3.2 Patchlevel 5e -->
+<!-- CreationDate: Fri Nov 18 15:04:55 2016 -->
+<!-- Magnification: 1.050 -->
+<svg width="5694" height="3804" xmlns="http://www.w3.org/2000/svg" xmlns:d="http://www.mathworks.com/blockgraphics">
+ <g>
+  <title>Layer 1</title>
+  <!-- Line: box -->
+  <rect fill-opacity="0" fill="#000000" id="svg_2" stroke="#ffffff" stroke-width="8" height="3779" width="5669" y="0" x="0"/>
+  <!-- Line: box -->
+  <rect d:options="Port:L0" fill-opacity="0" fill="#000000" id="svg_3" stroke="#000000" stroke-width="8" height="1889" width="2834" y="944" x="1417"/>
+  <!-- Line -->
+  <polyline fill-opacity="0" d:options="Port:L0" id="svg_4" stroke="#000000" stroke-width="8" points="0,944 944,944 1653,2362 2125,1417 2598,2362 3070,1417 3543,2362 4015,1417 4251,1889 5669,1889 "/>
+  <!-- Line -->
+  <polyline fill-opacity="0" d:options="Port:L1" id="svg_5" stroke="#000000" stroke-width="8" points="0,2834 1417,2834 3779,472 "/>
+  <!-- Line -->
+  <polyline d:options="Port:L1" id="svg_6" stroke="#000000" stroke-width="8" fill="#000000" points="4157,94 3637,330 3921,614 4157,94 "/>
+ </g>
+</svg>

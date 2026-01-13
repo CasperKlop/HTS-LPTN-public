@@ -1,0 +1,24 @@
+component radiation < thermal.branch
+% Radiative Heat Transfer
+% This block models heat transfer in a thermal network by radiation between
+% two surfaces. The rate of heat transfer is governed by the
+% Stefan-Boltzmann law and is proportional to the difference in the fourth
+% power of temperature, radiation coefficient, and surface area. The
+% radiation coefficient depends on the geometric configuration and surface
+% emissivities of the interacting bodies.
+
+% Copyright 2005-2021 The MathWorks, Inc.
+
+parameters
+    area         = {1e-4, 'm^2'        }; % Area
+    rad_tr_coeff = {4e-8, 'W/(m^2*K^4)'}; % Radiation coefficient
+end
+
+equations
+    assert(area > 0)
+    assert(rad_tr_coeff > 0)
+    % Abs to avoid spurious solution in quartic equation
+    Q == area * rad_tr_coeff * (A.T^2 + B.T^2)  *  abs(A.T + B.T)  *  (A.T - B.T);
+end
+
+end

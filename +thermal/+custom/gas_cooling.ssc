@@ -1,0 +1,119 @@
+component gas_cooling
+% Gas cooling
+% This block describes a heat sink based on gaseous cooling, in which the
+% gas temperature will vary along the channel.The heat transfer is 
+% dependent on the wall temperature. Heat flows from the wall (port A) to 
+% a sink (port B).
+
+nodes
+    A = thermal.thermal; % A:bottom
+    B = thermal.thermal; % B:top
+end
+
+inputs (ExternalAccess = none)
+    T_in_var = {0, 'K'}; % Tin:bottom
+end
+
+parameters (Access = public, ExternalAccess = none)
+    T_in_const = {30, 'K'};                 % Inlet temperature
+end
+
+parameters
+    T_in_is_var = false;                    % Variable inlet temperature
+    U = {6, 'm/s'};                         % Flow speed
+    S = {3.6e-5 'm^2'};                     % Channel cross-sectional area
+    p = {0.013, 'm'};                       % Perimeter
+    L = {0.25 'm'};                         % Channel length
+    Tref = {30, 'K'};                       % Reference temperature of coolant
+    k = {0.0376, 'W/m/K'};                  % Thermal conductivity
+    rho_v = {5.4589, 'kg/m^3'};             % Density 
+    mu = {5.175E-6, 'Pa*s'};                % Dynamic viscosity 
+    cp = {5258.5, 'J/kg/K'};                % Specific heat
+    f_corr = {1, '1'};                      % Correction factor h
+end
+
+outputs
+    T_outlet = {0, 'K'}; % Tout:top
+end
+
+if T_in_is_var == true
+    annotations
+        T_in_var : ExternalAccess = modify
+        Icon = 'gas_cooling_variable.svg';
+    end
+
+    intermediates
+        T_in = T_in_var;
+    end
+else
+    annotations 
+        T_in_const : ExternalAccess = modify
+    end
+
+    intermediates
+        T_in = T_in_const;
+    end
+end
+
+variables (Access=private, Conversion=relative)
+    T = {0, 'K'}; % Temperature difference
+end
+
+variables (Access=private)
+    Q = {0, 'W'}; % Heat flow rate
+end
+
+intermediates(ExternalAccess = none)
+    d_h = 4 * S/p;                      % Hydraulic diameter [m]
+    As = p * L;                         % Surface area [m^2]
+    Pr = mu * cp/k;                     % Prandtl number
+end
+
+intermediates
+    Re = rho_v * U * d_h / mu;          % Reynolds number
+    mdot = S * U * rho_v;               % Mass flow [kg/s]
+
+    xi = (1.8*log10(Re) - 1.5)^-2;      % Support parameter
+    % Nusselt number based on Gnielinski, corrected for fluid properties
+    Nu_m = (xi/8) * Re * Pr / (1 + 12.7 * sqrt(xi/8) * (Pr^0.667 - 1)) * (1 + (d_h/L)^(0.667));
+    Nu = if A.T > T_in && A.T~=0, Nu_m * (Tref/A.T)^0.45 else Nu_m end; 
+    
+    h = f_corr * Nu * k / d_h;          % Convective heat transfer coeff
+
+    % First iteration
+    T_o1 = (A.T + T_in)/2;              % Inital guess outlet temperature
+    dTm1 = LMTD(A.T, T_in, T_o1);
+    Q1 = h * As * dTm1;                 % First iteration heat flow
+
+    % Second iteration
+    T_o2 = T_in + Q1/(mdot * cp);       % Second guess outlet temperature
+    dTm2 = min(LMTD(A.T, T_in, T_o2), ((A.T - T_in) * mdot * cp)/(h * As));
+
+    % Final outlet temperature, capped to T_wall
+    T_o3 = T_in + h * As * dTm2 / (mdot * cp) 
+end
+
+branches
+    Q : A.Q -> B.Q;
+end
+
+equations
+    T == A.T - B.T;
+    Q == h * As * dTm2        % Heat flow
+    T_outlet == T_o3;
+end
+
+end
+
+
+function dTm = LMTD(Twall, Tin, Tout)   
+    % Log mean temperature difference, assuming Twall = const.
+    % Prevents division by zero and T_out > T_wall
+    definitions
+        dTm = if Twall == Tin, {0, 'K'}...
+            elseif Tout >= Twall && Twall >= Tin, (Twall - Tin)/2 ...
+            elseif Tout <= Twall && Twall <= Tin, (Twall - Tin)/2 ...
+            elseif log((Twall - Tin)/(Twall - Tout)) == 0, {0, 'K'} ...
+            else (Tout - Tin) / (log((Twall - Tin)/(Twall - Tout))) end; 
+    end
+end

@@ -1,0 +1,23 @@
+component infinite_thermal_resistance
+% Infinite Thermal Resistance
+% This block represents a break in a thermal network. There is no heat flow
+% through the block regardless of the temperature difference. This block
+% can also be used to set an initial value and priority for the temperature
+% difference across port A and port B.
+
+% Copyright 2005-2016 The MathWorks, Inc.
+
+nodes
+    A = thermal.thermal;   % A:left
+    B = thermal.thermal;   % B:right
+end
+
+variables (Conversion=relative)
+    T = {0, 'K'}; % Temperature difference
+end
+
+equations
+    T == A.T - B.T;
+end
+
+end

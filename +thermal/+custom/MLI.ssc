@@ -1,0 +1,37 @@
+component MLI < thermal.branch
+% MLI Heat Transfer
+% This block models heat transfer in a thermal network by radiation and 
+% conduction through Multi-Layer Insulation (MLI). The rate of heat 
+% transfer is governed by the equation mentioned in Cryostat Design (2014)
+% by Parma. It is a combination of the Stefan-Boltzmann law for radiation 
+% and a thermal conduction component. The heat flow is dependent on the 
+% number of layers and two empirical parameters, dependent on the MLI
+% properties.
+
+% Copyright 2005-2021 The MathWorks, Inc.
+
+parameters
+    area         = {1e-4, 'm^2'           }; % Area
+    N            = {10, '1'               }; % Number of MLI layers
+    alpha        = {1.401e-4 'W/(m^2*K^2)'}; % Conductive parameter
+    beta         = {3.741e-9 'W/(m^2*K^4)'}; % Radiative parameter
+end
+
+if N == 0 % Pure radiation, Stefan-Boltzmann law
+    equations
+        Q == area * beta * (A.T^2 + B.T^2)  *  abs(A.T + B.T)  *  (A.T - B.T);
+    end
+else
+    equations
+        assert(area > 0)
+        assert(alpha > 0)
+        assert(beta > 0)
+        % Abs to avoid spurious solution in quartic and quadratic equation
+        Q == area * ...
+            (beta/(N+1) * (A.T^2 + B.T^2)  *  abs(A.T + B.T)  *  (A.T - B.T) + ... 
+            alpha/(N+1) * 0.5 * abs(A.T + B.T) * (A.T - B.T));
+    end
+
+end
+
+end

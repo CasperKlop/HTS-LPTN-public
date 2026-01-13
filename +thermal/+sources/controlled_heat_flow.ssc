@@ -1,0 +1,36 @@
+component controlled_heat_flow
+% Controlled Heat Flow Rate Source
+% This block represents an ideal energy source in a thermal network that
+% can maintain a controlled heat flow rate regardless of the temperature
+% difference. The heat flow rate is set by the physical signal port S. A
+% positive heat flow rate flows from port A to port B.
+
+% Copyright 2005-2016 The MathWorks, Inc.
+
+inputs
+    S = {0, 'W'}; % S:bottom
+end
+
+nodes
+    A = thermal.thermal; % A:bottom
+    B = thermal.thermal; % B:top
+end
+
+variables (Access=private, Conversion=relative)
+    T = {0, 'K'}; % Temperature difference
+end
+
+variables (Access=private)
+    Q = {0, 'W'}; % Heat flow rate
+end
+
+branches
+    Q : A.Q -> B.Q;
+end
+
+equations
+    T == A.T - B.T;
+    Q == S;
+end
+
+end

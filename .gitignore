@@ -1,0 +1,68 @@
+# Windows default autosave extension
+*.asv
+
+# OSX / *nix default autosave extension
+*.m~
+
+# Compiled MEX binaries (all platforms)
+*.mex*
+
+# Packaged app and toolbox files
+*.mlappinstall
+*.mltbx
+
+# Generated helpsearch folders
+helpsearch*/
+
+# Simulink code generation folders
+slprj/
+sccprj/
+
+# Matlab code generation folders
+codegen/
+
+# Test folder
+Tests*/
+
+# Old files
+Old files/
+
+# Verification data
+Verification data/
+Verification.m
+Validation data/
+
+# Figures
+Figures/
+Figures - First submission/
+
+# Data
+Loss data/
+Cases Christian*/
+Cases Christian OLD/
+Processed data Christian*/
+Coolant Requirement/
+Power Curve*/
+Loading cases*/
+
+# Simulink autosave extension
+*.autosave
+
+# Simulink cache files
+*.slxc
+*.slx.2023b
+
+# Octave session info
+octave-workspace
+
+# txt exports
+*.txt
+
+# EPS exports
+*.eps
+
+# MATLAB Data exports
+*.mldatx
+
+# Pathdef
+pathdef.m

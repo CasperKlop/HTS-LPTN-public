@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Creator: fig2dev Version 3.2 Patchlevel 5e -->
+
+<!-- CreationDate: Fri Nov 18 16:38:17 2016 -->
+
+<!-- Magnification: 1.050 -->
+
+<svg
+   width="6.3in"
+   height="4.7in"
+   viewBox="-12 -12 7584 5694"
+   version="1.1"
+   id="svg18"
+   sodipodi:docname="heat_flow_func.svg"
+   inkscape:version="1.1.2 (b8e25be833, 2022-02-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs22">
+    <marker
+       style="overflow:visible;"
+       id="marker1185"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow1Lend"
+       inkscape:isstock="true">
+      <path
+         transform="scale(0.8) rotate(180) translate(12.5,0)"
+         style="fill-rule:evenodd;fill:context-stroke;stroke:context-stroke;stroke-width:1.0pt;"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         id="path1183" />
+    </marker>
+    <marker
+       style="overflow:visible;"
+       id="Arrow2Lend"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow2Lend"
+       inkscape:isstock="true">
+      <path
+         transform="scale(1.1) rotate(180) translate(1,0)"
+         d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z "
+         style="stroke:context-stroke;fill-rule:evenodd;fill:context-stroke;stroke-width:0.62500000;stroke-linejoin:round;"
+         id="path895" />
+    </marker>
+    <marker
+       style="overflow:visible;"
+       id="Arrow1Lend"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow1Lend"
+       inkscape:isstock="true">
+      <path
+         transform="scale(0.8) rotate(180) translate(12.5,0)"
+         style="fill-rule:evenodd;fill:context-stroke;stroke:context-stroke;stroke-width:1.0pt;"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         id="path877" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="namedview20"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="in"
+     showgrid="false"
+     inkscape:zoom="0.79676422"
+     inkscape:cx="139.31348"
+     inkscape:cy="149.3541"
+     inkscape:window-width="1920"
+     inkscape:window-height="986"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg18" />
+  <g
+     style="stroke-width:.025in; fill:none"
+     id="g16">
+    <!-- Line -->
+    <polyline
+       points="5669,472 5669,5196 1889,4015 1889,1653 5669,472 "
+       style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; "
+       id="polyline2" />
+    <!-- Line -->
+    <polyline
+       points="1889,2834 0,2834 "
+       style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; "
+       id="polyline4" />
+    <!-- Line: box -->
+    <rect
+       x="0"
+       y="0"
+       width="7559"
+       height="5669"
+       rx="0"
+       style="stroke:#ffffff;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; "
+       id="rect6" />
+    <!-- Line -->
+    <polyline
+       points="3543,2834 4960,2834 "
+       style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; "
+       id="polyline8" />
+    <!-- Line -->
+    <polyline
+       points="4251,1417 2834,2834 4251,4251 "
+       style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; "
+       id="polyline10" />
+    <!-- Line -->
+    <polyline
+       points="4251,2125 3543,2834 4251,3543 "
+       style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; "
+       id="polyline12" />
+    <!-- Line -->
+    <polyline
+       points="5669,2834 7559,2834 "
+       style="stroke:#000000;stroke-width:8; stroke-linejoin:miter; stroke-linecap:butt; "
+       id="polyline14" />
+  </g>
+  <path
+     style="fill:none;stroke:#000000;stroke-width:22.2106392;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:;stroke-miterlimit:4;stroke-dasharray:none"
+     d="M 5443.9859,5499.8552 2086.189,954.15852"
+     id="path872" />
+  <path
+     sodipodi:type="star"
+     style="fill:#000000;stroke-width:1.76"
+     id="path1119"
+     inkscape:flatsided="true"
+     sodipodi:sides="3"
+     sodipodi:cx="-308.74881"
+     sodipodi:cy="-80.32489"
+     sodipodi:r1="83.601662"
+     sodipodi:r2="41.800831"
+     sodipodi:arg1="0.52359878"
+     sodipodi:arg2="1.5707963"
+     inkscape:rounded="0"
+     inkscape:randomized="1.81105e-15"
+     d="m -236.34765,-38.524059 -144.80232,-10e-7 72.40116,-125.40249 z"
+     transform="matrix(3.1182715,-2.3156551,3.7963937,5.1122407,3401.6687,708.65739)"
+     inkscape:transform-center-x="-33.537071"
+     inkscape:transform-center-y="-23.019873" />
+</svg>

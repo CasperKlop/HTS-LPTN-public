@@ -1,0 +1,37 @@
+component heat_flow_func
+% Temperature dependent heat source
+% This block describes a heat source that is dependent on the external
+% temperature through a lookup table.
+
+nodes
+    A = thermal.thermal; % A:bottom
+    B = thermal.thermal; % B:top
+end
+
+parameters
+    heat_flow_LUT = {[0, 10, 20], 'W'};     % Heat flow rate vector
+    temp_LUT = {[250, 300, 350], 'K'};      % Temperature vector
+end
+
+variables (Access=private, Conversion=relative)
+    T = {0, 'K'}; % Temperature difference
+end
+
+variables (Access=private)
+    Q = {0, 'W'}; % Heat flow rate
+end
+
+branches
+    Q : A.Q -> B.Q;
+end
+
+intermediates(ExternalAccess = observe)
+    Q_ = tablelookup(temp_LUT,heat_flow_LUT,B.T,interpolation = linear,extrapolation = linear); % Heat flow
+end
+
+equations
+    T == A.T - B.T;
+    Q == Q_;
+end
+
+end
